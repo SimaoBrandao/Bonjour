@@ -32,8 +32,6 @@ O Bonjour é composto por três componentes principais:
 - HTML5
 - CSS3
 - Visual Studio
-- GitHub
-- Vercel
 
 ## Estrutura do projecto
 
