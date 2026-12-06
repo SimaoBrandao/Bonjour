@@ -1,0 +1,130 @@
+E:\Bonjour\Bonjour\bin\Debug\Bonjour.exe.config
+E:\Bonjour\Bonjour\bin\Debug\Bonjour.exe
+E:\Bonjour\Bonjour\bin\Debug\Bonjour.pdb
+E:\Bonjour\Bonjour\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+E:\Bonjour\Bonjour\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+E:\Bonjour\Bonjour\bin\Debug\Microsoft.Extensions.Logging.Abstractions.dll
+E:\Bonjour\Bonjour\bin\Debug\NTwain.dll
+E:\Bonjour\Bonjour\bin\Debug\NuGet.Common.dll
+E:\Bonjour\Bonjour\bin\Debug\NuGet.Frameworks.dll
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.BarCodes.dll
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Charting.dll
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Cryptography.dll
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.dll
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Quality.dll
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Shared.dll
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Snippets.dll
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.System.dll
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.WPFonts.dll
+E:\Bonjour\Bonjour\bin\Debug\System.Buffers.dll
+E:\Bonjour\Bonjour\bin\Debug\System.Collections.Immutable.dll
+E:\Bonjour\Bonjour\bin\Debug\System.Memory.dll
+E:\Bonjour\Bonjour\bin\Debug\System.Numerics.Vectors.dll
+E:\Bonjour\Bonjour\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+E:\Bonjour\Bonjour\bin\Debug\System.Security.Cryptography.Pkcs.dll
+E:\Bonjour\Bonjour\bin\Debug\System.Threading.Tasks.Extensions.dll
+E:\Bonjour\Bonjour\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+E:\Bonjour\Bonjour\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.xml
+E:\Bonjour\Bonjour\bin\Debug\Microsoft.Extensions.Logging.Abstractions.xml
+E:\Bonjour\Bonjour\bin\Debug\NTwain.pdb
+E:\Bonjour\Bonjour\bin\Debug\NTwain.xml
+E:\Bonjour\Bonjour\bin\Debug\NuGet.Common.xml
+E:\Bonjour\Bonjour\bin\Debug\NuGet.Frameworks.xml
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.pdb
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.xml
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.BarCodes.pdb
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.BarCodes.xml
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Charting.pdb
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Charting.xml
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Cryptography.pdb
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Cryptography.xml
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Quality.pdb
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Quality.xml
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Shared.pdb
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Shared.xml
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.Snippets.pdb
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.System.pdb
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.System.xml
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.WPFonts.pdb
+E:\Bonjour\Bonjour\bin\Debug\PdfSharp.WPFonts.xml
+E:\Bonjour\Bonjour\bin\Debug\System.Buffers.xml
+E:\Bonjour\Bonjour\bin\Debug\System.Collections.Immutable.xml
+E:\Bonjour\Bonjour\bin\Debug\System.Memory.xml
+E:\Bonjour\Bonjour\bin\Debug\System.Numerics.Vectors.xml
+E:\Bonjour\Bonjour\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+E:\Bonjour\Bonjour\bin\Debug\System.Security.Cryptography.Pkcs.xml
+E:\Bonjour\Bonjour\bin\Debug\System.Threading.Tasks.Extensions.xml
+E:\Bonjour\Bonjour\obj\Debug\Bonjour.csproj.AssemblyReference.cache
+E:\Bonjour\Bonjour\obj\Debug\Bonjour.Form1.resources
+E:\Bonjour\Bonjour\obj\Debug\Bonjour.FormConfiguracao.resources
+E:\Bonjour\Bonjour\obj\Debug\Bonjour.Properties.Resources.resources
+E:\Bonjour\Bonjour\obj\Debug\Bonjour.csproj.GenerateResource.cache
+E:\Bonjour\Bonjour\obj\Debug\Bonjour.csproj.CoreCompileInputs.cache
+E:\Bonjour\Bonjour\obj\Debug\Bonjour.csproj.Up2Date
+E:\Bonjour\Bonjour\obj\Debug\Bonjour.exe
+E:\Bonjour\Bonjour\obj\Debug\Bonjour.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\Bonjour.exe.config
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\Bonjour.exe
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\Bonjour.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\NTwain.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\NuGet.Common.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\NuGet.Frameworks.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.BarCodes.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Charting.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Cryptography.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Quality.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Shared.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Snippets.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.System.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.WPFonts.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Buffers.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Collections.Immutable.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Memory.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Numerics.Vectors.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Security.Cryptography.Pkcs.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\Microsoft.Extensions.Logging.Abstractions.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\NTwain.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\NTwain.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\NuGet.Common.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\NuGet.Frameworks.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.BarCodes.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.BarCodes.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Charting.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Charting.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Cryptography.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Cryptography.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Quality.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Quality.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Shared.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Shared.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.Snippets.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.System.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.System.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.WPFonts.pdb
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\PdfSharp.WPFonts.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Buffers.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Collections.Immutable.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Memory.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Numerics.Vectors.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Security.Cryptography.Pkcs.xml
+C:\Meu Arquivo\Bonjour\Bonjour\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Meu Arquivo\Bonjour\Bonjour\obj\Debug\Bonjour.csproj.AssemblyReference.cache
+C:\Meu Arquivo\Bonjour\Bonjour\obj\Debug\Bonjour.Form1.resources
+C:\Meu Arquivo\Bonjour\Bonjour\obj\Debug\Bonjour.FormConfiguracao.resources
+C:\Meu Arquivo\Bonjour\Bonjour\obj\Debug\Bonjour.Properties.Resources.resources
+C:\Meu Arquivo\Bonjour\Bonjour\obj\Debug\Bonjour.csproj.GenerateResource.cache
+C:\Meu Arquivo\Bonjour\Bonjour\obj\Debug\Bonjour.csproj.CoreCompileInputs.cache
+C:\Meu Arquivo\Bonjour\Bonjour\obj\Debug\Bonjour.csproj.Up2Date
+C:\Meu Arquivo\Bonjour\Bonjour\obj\Debug\Bonjour.exe
+C:\Meu Arquivo\Bonjour\Bonjour\obj\Debug\Bonjour.pdb

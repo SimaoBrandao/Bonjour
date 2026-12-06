@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bonjour</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <main>
+        <h1>Bonjour</h1>
+        <p class="estado">Liga esta página ao scanner do computador para digitalizar um documento ou ler o código QR que estiver na folha.</p>
+        <p id="ligacao" class="ligacao"></p>
+
+        <section>
+            <div class="linha">
+                <h2>Documento</h2>
+                <div>
+                    <button id="digitalizar" type="button">Digitalizar</button>
+                    <button id="cancelar" class="texto" type="button" hidden>Cancelar</button>
+                </div>
+            </div>
+            <p id="anexoNome" class="anexo">Nenhum documento.</p>
+            <input id="anexo" type="file" accept="application/pdf,image/jpeg,image/png">
+            <div id="resultado" class="resultado"></div>
+        </section>
+
+        <section>
+            <div class="linha">
+                <h2>Código QR</h2>
+                <button id="lerQr" type="button">Ler</button>
+            </div>
+            <div id="codigos" class="codigos"></div>
+        </section>
+    </main>
+
+    <script src="bonjour.min.js"></script>
+    <script>
+        var bonjour = new Bonjour({ baseUrl: "http://127.0.0.1:1975" });
+        var ligacao = document.getElementById("ligacao");
+        var botaoDigitalizar = document.getElementById("digitalizar");
+        var botaoCancelar = document.getElementById("cancelar");
+        var botaoQr = document.getElementById("lerQr");
+        var anexo = document.getElementById("anexo");
+        var anexoNome = document.getElementById("anexoNome");
+        var resultado = document.getElementById("resultado");
+        var codigos = document.getElementById("codigos");
+        var enderecoPrevia = "";
+
+        function mensagemCurta(erro, reserva) {
+            var texto = erro && erro.message ? erro.message : reserva;
+
+            if (texto.indexOf("Site não autorizado") >= 0) {
+                return "Este site ainda não está autorizado no Bonjour.";
+            }
+
+            if (texto.indexOf("conectar") >= 0) {
+                return "O Bonjour não está em execução.";
+            }
+
+            if (texto.indexOf("TWAIN") >= 0 || texto.indexOf("WIA") >= 0) {
+                return "O scanner não respondeu. Confirme se está ligado.";
+            }
+
+            return texto;
+        }
+
+        function ocupado(ativo) {
+            botaoDigitalizar.disabled = ativo;
+            botaoQr.disabled = ativo;
+            botaoCancelar.hidden = !ativo;
+        }
+
+        async function procurar() {
+            try {
+                var info = await bonjour.status();
+                ligacao.textContent = info.scanner || "";
+            } catch (erro) {
+                ligacao.textContent = "";
+            }
+        }
+
+        function mostrarDocumento(digitalizacao) {
+            if (enderecoPrevia) {
+                URL.revokeObjectURL(enderecoPrevia);
+            }
+
+            enderecoPrevia = URL.createObjectURL(digitalizacao.blob);
+            anexoNome.textContent = digitalizacao.fileName;
+            resultado.replaceChildren();
+
+            var ficha = document.createElement("div");
+            ficha.className = "ficha";
+            var ligacaoDocumento = document.createElement("a");
+            ligacaoDocumento.href = enderecoPrevia;
+            ligacaoDocumento.download = digitalizacao.fileName;
+            ligacaoDocumento.textContent = "Abrir documento";
+            ficha.append(ligacaoDocumento);
+
+            if (digitalizacao.mimeType.indexOf("pdf") >= 0) {
+                var moldura = document.createElement("iframe");
+                moldura.title = "Documento digitalizado";
+                moldura.src = enderecoPrevia;
+                ficha.append(moldura);
+            } else if (digitalizacao.mimeType.indexOf("image/") === 0) {
+                var imagem = document.createElement("img");
+                imagem.alt = "Documento digitalizado";
+                imagem.src = enderecoPrevia;
+                ficha.append(imagem);
+            }
+
+            resultado.append(ficha);
+        }
+
+        function mostrarNota(destino, texto) {
+            destino.replaceChildren();
+            var nota = document.createElement("p");
+            nota.className = "nota";
+            nota.textContent = texto;
+            destino.append(nota);
+        }
+
+        function mostrarCodigos(lista) {
+            codigos.replaceChildren();
+
+            if (!lista.length) {
+                mostrarNota(codigos, "Nenhum código encontrado.");
+                return;
+            }
+
+            var itens = document.createElement("ul");
+
+            lista.forEach(function (codigo) {
+                var item = document.createElement("li");
+                item.textContent = codigo;
+                itens.append(item);
+            });
+
+            codigos.append(itens);
+        }
+
+        botaoDigitalizar.addEventListener("click", async function () {
+            ocupado(true);
+            resultado.replaceChildren();
+
+            try {
+                mostrarDocumento(await bonjour.attachToInput(anexo));
+            } catch (erro) {
+                anexoNome.textContent = "Nenhum documento.";
+                mostrarNota(resultado, mensagemCurta(erro, "A digitalização falhou."));
+            } finally {
+                ocupado(false);
+            }
+        });
+
+        botaoQr.addEventListener("click", async function () {
+            ocupado(true);
+            codigos.replaceChildren();
+
+            try {
+                mostrarCodigos(await bonjour.scanQr());
+            } catch (erro) {
+                mostrarNota(codigos, mensagemCurta(erro, "A leitura falhou."));
+            } finally {
+                ocupado(false);
+            }
+        });
+
+        botaoCancelar.addEventListener("click", function () {
+            bonjour.cancel().catch(function () {});
+        });
+
+        procurar();
+    </script>
+</body>
+</html>
