@@ -1,0 +1,152 @@
+:root {
+    color-scheme: light;
+    --tinta: #16324d;
+    --suave: #5d7590;
+    --linha: #d7e4f2;
+    --azul: #1565c0;
+    --azul-claro: #eef5fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--tinta);
+    font: 15px/1.5 "Segoe UI", sans-serif;
+}
+
+main {
+    width: min(640px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0 72px;
+}
+
+h1 {
+    margin: 0;
+    color: var(--azul);
+    font-size: 28px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+}
+
+.estado {
+    margin: 8px 0 28px;
+    max-width: 38rem;
+    color: var(--suave);
+}
+
+.ligacao {
+    margin: -16px 0 28px;
+    color: var(--azul);
+    font-size: 14px;
+}
+
+.ligacao:empty {
+    display: none;
+}
+
+section {
+    padding: 20px 0;
+    border-top: 1px solid var(--linha);
+}
+
+.linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+button {
+    min-width: 112px;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 14px;
+    background: var(--azul);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+button.texto {
+    min-width: 0;
+    background: transparent;
+    color: var(--azul);
+    padding-right: 0;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.anexo {
+    margin: 14px 0 0;
+    color: var(--suave);
+    font-size: 14px;
+}
+
+input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.resultado,
+.codigos {
+    margin-top: 14px;
+}
+
+.resultado:empty,
+.codigos:empty {
+    display: none;
+}
+
+.ficha {
+    padding: 12px;
+    border-radius: 6px;
+    background: var(--azul-claro);
+}
+
+.ficha a {
+    color: var(--azul);
+}
+
+iframe,
+img {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    margin-top: 12px;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    background: #fff;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    padding: 8px 0;
+    border-top: 1px solid var(--linha);
+    overflow-wrap: anywhere;
+}
+
+.nota {
+    margin: 0;
+    color: var(--suave);
+}
