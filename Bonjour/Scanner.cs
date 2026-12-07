@@ -25,6 +25,7 @@ namespace Bonjour
         private bool _aberto;
         private string _erro;
         private string _origem;
+        private float _dpi = 300;
 
         public TwainScanner(StaThread sta)
         {
@@ -401,14 +402,9 @@ namespace Bonjour
                     "O scanner não suporta alimentador automático (ADF).");
             }
 
-            if (caps.ICapXResolution.IsSupported)
+            if (caps.ICapUnits.IsSupported)
             {
-                caps.ICapXResolution.SetValue((float)config.Dpi);
-            }
-
-            if (caps.ICapYResolution.IsSupported)
-            {
-                caps.ICapYResolution.SetValue((float)config.Dpi);
+                caps.ICapUnits.SetValue(Unit.Inches);
             }
 
             if (caps.ICapPixelType.IsSupported)
@@ -448,7 +444,149 @@ namespace Bonjour
                 caps.ICapXferMech.SetValue(XferMech.Native);
             }
 
+            float dpi = DefinirResolucao(caps.ICapXResolution, config.Dpi);
+            DefinirResolucao(caps.ICapYResolution, dpi);
+            _dpi = dpi;
+
+            if (caps.ICapUndefinedImageSize.IsSupported)
+            {
+                caps.ICapUndefinedImageSize.SetValue(BoolType.False);
+            }
+
+            DefinirTamanhoPapel(caps);
+            DefinirAreaFolha(caps);
+
             _origem = alimentador ? "Feeder" : "Flatbed";
+        }
+
+        private static void DefinirTamanhoPapel(ICapabilities caps)
+        {
+            if (!caps.ICapSupportedSizes.IsSupported || !caps.ICapSupportedSizes.CanSet)
+            {
+                return;
+            }
+
+            try
+            {
+                foreach (SupportedSize tamanho in caps.ICapSupportedSizes.GetValues())
+                {
+                    if (tamanho == SupportedSize.A4)
+                    {
+                        caps.ICapSupportedSizes.SetValue(SupportedSize.A4);
+                        return;
+                    }
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private static float DefinirResolucao(ICapWrapper<TWFix32> capacidade, float dpi)
+        {
+            if (capacidade == null || !capacidade.IsSupported)
+            {
+                return dpi;
+            }
+
+            float escolhida = dpi;
+
+            try
+            {
+                float melhorDistancia = float.MaxValue;
+
+                foreach (TWFix32 valor in capacidade.GetValues())
+                {
+                    float resolucao = valor;
+                    float distancia = Math.Abs(resolucao - dpi);
+
+                    if (distancia < melhorDistancia)
+                    {
+                        melhorDistancia = distancia;
+                        escolhida = resolucao;
+                    }
+                }
+            }
+            catch
+            {
+                escolhida = dpi;
+            }
+
+            ReturnCode resultado = capacidade.SetValue(escolhida);
+            float confirmada = escolhida;
+
+            try
+            {
+                confirmada = capacidade.GetCurrent();
+            }
+            catch
+            {
+            }
+
+            Registo.Escrever(
+                "Resolução pedida " + dpi +
+                ", aceite " + confirmada +
+                " (" + resultado + ").");
+
+            return confirmada > 0 ? confirmada : escolhida;
+        }
+
+        private void DefinirAreaFolha(ICapabilities caps)
+        {
+            const float a4Curta = 8.27f;
+            const float a4Longa = 11.69f;
+            float largura = a4Curta;
+            float altura = a4Longa;
+
+            try
+            {
+                float fisicaLargura = caps.ICapPhysicalWidth.GetCurrent();
+                float fisicaAltura = caps.ICapPhysicalHeight.GetCurrent();
+
+                if (fisicaAltura > fisicaLargura && fisicaLargura > 0)
+                {
+                    largura = Math.Min(fisicaLargura, a4Longa);
+                    altura = Math.Min(fisicaAltura, a4Curta);
+                }
+                else
+                {
+                    if (fisicaLargura > 0)
+                    {
+                        largura = Math.Min(fisicaLargura, a4Curta);
+                    }
+
+                    if (fisicaAltura > 0)
+                    {
+                        altura = Math.Min(fisicaAltura, a4Longa);
+                    }
+                }
+            }
+            catch
+            {
+            }
+
+            try
+            {
+                TWImageLayout layout;
+                _fonte.DGImage.ImageLayout.Get(out layout);
+                layout.Frame = new TWFrame
+                {
+                    Left = 0,
+                    Top = 0,
+                    Right = largura,
+                    Bottom = altura
+                };
+
+                ReturnCode resultado = _fonte.DGImage.ImageLayout.Set(layout);
+                Registo.Escrever(
+                    "Área pedida " + largura.ToString("0.00") +
+                    " x " + altura.ToString("0.00") +
+                    " pol. (" + resultado + ").");
+            }
+            catch (Exception ex)
+            {
+                Registo.Escrever("Área da folha não aceite: " + ex.Message);
+            }
         }
 
         private DataSource Encontrar(string nome)
@@ -503,6 +641,14 @@ namespace Bonjour
 
                 if (imagem != null)
                 {
+                    try
+                    {
+                        imagem.SetResolution(_dpi, _dpi);
+                    }
+                    catch
+                    {
+                    }
+
                     _paginas.Add(imagem);
                 }
             }

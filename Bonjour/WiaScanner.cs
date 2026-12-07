@@ -20,9 +20,15 @@ namespace Bonjour
         private const int EstadoDocumento = 3087;
         private const int SelecaoDocumento = 3088;
         private const int Paginas = 3096;
+        private const int Pagina = 3097;
+        private const int PaginaA4 = 0;
         private const int Intencao = 6146;
         private const int ResolucaoX = 6147;
         private const int ResolucaoY = 6148;
+        private const int PosicaoX = 6149;
+        private const int PosicaoY = 6150;
+        private const int ExtensaoX = 6151;
+        private const int ExtensaoY = 6152;
 
         private const int Alimentador = 0x001;
         private const int Vidro = 0x002;
@@ -190,6 +196,8 @@ namespace Bonjour
 
                 Definir(equipamento.Properties, SelecaoDocumento, selecao);
                 Definir(equipamento.Properties, Paginas, alimentador ? 0 : 1);
+                Definir(equipamento.Properties, ResolucaoX, config.Dpi);
+                Definir(equipamento.Properties, ResolucaoY, config.Dpi);
 
                 string origem = alimentador ? "Feeder" : "Flatbed";
                 const int limite = 100;
@@ -210,6 +218,10 @@ namespace Bonjour
 
                     int intencao = config.Color ? 1 : 2;
                     Definir(item.Properties, Intencao, intencao);
+                    Definir(item.Properties, Pagina, PaginaA4);
+                    Definir(item.Properties, ResolucaoX, config.Dpi);
+                    Definir(item.Properties, ResolucaoY, config.Dpi);
+                    DefinirArea(item.Properties, config.Dpi);
                     Definir(item.Properties, ResolucaoX, config.Dpi);
                     Definir(item.Properties, ResolucaoY, config.Dpi);
                     Definir(item.Properties, SelecaoDocumento, selecao);
@@ -381,7 +393,20 @@ namespace Bonjour
 
                     try
                     {
-                        copia.SetResolution(original.HorizontalResolution, original.VerticalResolution);
+                        float dpiX = original.HorizontalResolution;
+                        float dpiY = original.VerticalResolution;
+
+                        if (dpiX < 72)
+                        {
+                            dpiX = 300;
+                        }
+
+                        if (dpiY < 72)
+                        {
+                            dpiY = dpiX;
+                        }
+
+                        copia.SetResolution(dpiX, dpiY);
                     }
                     catch
                     {
@@ -441,6 +466,115 @@ namespace Bonjour
             }
 
             return 0;
+        }
+
+        private static void DefinirArea(dynamic propriedades, int dpi)
+        {
+            if (dpi <= 0)
+            {
+                dpi = 300;
+            }
+
+            Definir(propriedades, PosicaoX, 0);
+            Definir(propriedades, PosicaoY, 0);
+
+            int maxX = Limite(propriedades, ExtensaoX);
+            int maxY = Limite(propriedades, ExtensaoY);
+            int passoX = Passo(propriedades, ExtensaoX);
+            int passoY = Passo(propriedades, ExtensaoY);
+            int curta = (int)Math.Round(8.27 * dpi);
+            int longa = (int)Math.Round(11.69 * dpi);
+            int largura = curta;
+            int altura = longa;
+
+            if (maxY > maxX && maxX > 0)
+            {
+                largura = longa;
+                altura = curta;
+            }
+
+            largura = Ajustar(largura, passoX, maxX);
+            altura = Ajustar(altura, passoY, maxY);
+
+            if (largura > 0)
+            {
+                Definir(propriedades, ExtensaoX, largura);
+            }
+
+            if (altura > 0)
+            {
+                Definir(propriedades, ExtensaoY, altura);
+            }
+        }
+
+        private static int Limite(dynamic propriedades, int id)
+        {
+            try
+            {
+                foreach (dynamic propriedade in Itens(propriedades))
+                {
+                    if (Convert.ToInt32(propriedade.PropertyID) != id)
+                    {
+                        continue;
+                    }
+
+                    try
+                    {
+                        return Convert.ToInt32(propriedade.SubTypeMax);
+                    }
+                    catch
+                    {
+                        return Convert.ToInt32(propriedade.Value);
+                    }
+                }
+            }
+            catch
+            {
+            }
+
+            return 0;
+        }
+
+        private static int Passo(dynamic propriedades, int id)
+        {
+            try
+            {
+                foreach (dynamic propriedade in Itens(propriedades))
+                {
+                    if (Convert.ToInt32(propriedade.PropertyID) != id)
+                    {
+                        continue;
+                    }
+
+                    int passo = Convert.ToInt32(propriedade.SubTypeStep);
+                    return passo > 0 ? passo : 1;
+                }
+            }
+            catch
+            {
+            }
+
+            return 1;
+        }
+
+        private static int Ajustar(int valor, int passo, int maximo)
+        {
+            if (passo < 1)
+            {
+                passo = 1;
+            }
+
+            if (maximo > 0 && valor > maximo)
+            {
+                valor = maximo;
+            }
+
+            if (passo > 1)
+            {
+                valor = (valor / passo) * passo;
+            }
+
+            return valor > 0 ? valor : 0;
         }
 
         private static void Definir(dynamic propriedades, int id, object valor)
