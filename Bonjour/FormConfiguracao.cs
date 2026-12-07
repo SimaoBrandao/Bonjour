@@ -21,6 +21,7 @@ namespace Bonjour
 
             cbScanner.SelectedIndexChanged += cbScanner_SelectedIndexChanged;
             cbSource.SelectedIndexChanged += cbSource_SelectedIndexChanged;
+            chkDuplex.CheckedChanged += chkDuplex_CheckedChanged;
         }
 
         private void FormConfiguracao_Load(object sender, EventArgs e)
@@ -132,14 +133,27 @@ namespace Bonjour
                 }
             }
 
-            bool alimentador = cbSource.SelectedIndex == 1;
-            bool duplexDisponivel = alimentador && (info == null || !info.CapabilitiesKnown || info.Duplex);
+            bool podeAlimentador = info == null || !info.CapabilitiesKnown || info.Feeder;
+            bool podeDuplex = podeAlimentador && (info == null || !info.CapabilitiesKnown || info.Duplex);
 
-            chkDuplex.Enabled = duplexDisponivel;
+            chkDuplex.Enabled = podeDuplex;
 
-            if (!duplexDisponivel)
+            if (!podeDuplex || cbSource.SelectedIndex != 1)
             {
                 chkDuplex.Checked = false;
+            }
+        }
+
+        private void chkDuplex_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!chkDuplex.Checked || cbSource.SelectedIndex == 1 || !cbSource.Enabled)
+            {
+                return;
+            }
+
+            if (cbSource.Items.Count > 1)
+            {
+                cbSource.SelectedIndex = 1;
             }
         }
 
